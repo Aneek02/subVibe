@@ -1,6 +1,5 @@
 import User from '../models/user.model.js'
 
-
 //Get all users from DB
 export const getUsers=async(req,res,next)=>{
     try{

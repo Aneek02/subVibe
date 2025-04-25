@@ -11,8 +11,8 @@ const subscriptionSchema = new mongoose.Schema({
     price:{
         type:Number,
         required:[true,'Subscription Price is required'],
-        min:[0,'Price must be greater than 0'],
-        max:[1000,'Price must be less than 1000'],
+        min:[0,'Price must be greater than 0'],//if the price is less than 0, it will give a custom error message
+        max:[1000,'Price must be less than 1000'],//if the price is greater than 1000, it will give a custom error message
     },
     currency:{
         type:String,
@@ -48,7 +48,7 @@ const subscriptionSchema = new mongoose.Schema({
     },
     renewalDate:{
         type:Date,
-        validate:{
+        validate:{//this is a custom validator function that checks if the renewal date is greater than or equal to the start date.
             validator:function(value){
                 return value>this.startDate;//This validator is used to check if the renewal date is greater than or equal to the current date.
             },
@@ -57,6 +57,7 @@ const subscriptionSchema = new mongoose.Schema({
     },
     user:{
         type:mongoose.Schema.Types.ObjectId,//This means the field stores a MongoDB ObjectId.
+        //This tells Mongoose to expect a MongoDB ObjectId (like "66279cfb8e9c...")
         ref:'User',//This is used to reference the User model. It is used to create a relationship between the Subscription and User models.
         required:true,//Every subscription must belong to a user.
         index:true,

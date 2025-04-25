@@ -9,11 +9,13 @@ const authorize=async (req,res,next)=>{
         let token;
 
         if(req.headers.authorization && req.headers.authorization.startsWith('Bearer')){
-            token=req.headers.authorization.split(' ')[1];   
+            token=req.headers.authorization.split(' ')[1];//Extract token from header
         }
-        if(!token)return res.status(401).json({message:'Unauthorized'});
+        if(!token)return res.status(401).json({message:'Unauthorized'});//if token is not present
+        //Verify token=>if valid=>get user details from DB
 
-        const decoded=jwt.verify(token,JWT_SECRET);
+        const decoded=jwt.verify(token,JWT_SECRET);//Verify token using JWT_SECRET
+        //decoded is an object containing the payload of the token
 
         const user=await User.findById(decoded.userId);
 

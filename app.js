@@ -1,5 +1,5 @@
-import express from 'express';
-import cookieParser from 'cookie-parser';
+import express from 'express';//Express is a web application framework for Node.js, designed for building web applications and APIs.
+import cookieParser from 'cookie-parser';//Middleware to parse cookies in request body
 import userRouter from './routes/user.routes.js';
 import authRouter from './routes/auth.route.js';
 import subscriptionRouter from './routes/subscription.routes.js';
@@ -16,6 +16,8 @@ app.use(express.urlencoded({extended:false}));//This middleware parses URL-encod
 app.use(cookieParser());//Middleware to parse cookies in request body
 app.use(arcjetMiddleware);//Arcjet middleware for rate limiting and bot detection
 
+//Routes
+//The routes are defined in the respective route files and imported here. The routes are prefixed with /api/v1/ to indicate the version of the API.
 ///api/v1/auth/sign-up
 app.use('/api/v1/auth',authRouter);
 app.use('/api/v1/users',userRouter);

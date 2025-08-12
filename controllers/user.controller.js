@@ -3,7 +3,7 @@ import User from '../models/user.model.js'
 //Get all users from DB
 export const getUsers=async(req,res,next)=>{
     try{
-        const users=await User.find();
+        const users=await User.find();//.find() returns all users from the DB
 
          res.status(200).json({success:true,data:users});
     }catch(err){

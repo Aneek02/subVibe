@@ -7,7 +7,7 @@ export const sendReminderEmail=async({to,type,subscription})=>{
 
     const template=emailTemplates.find((t)=>t.label===type);
 
-    if(!template)thorw new Error('Invalid email type');
+    if(!template)throw new Error('Invalid email type');
 
         const mailInfo={
             userName:subscription.user.name;

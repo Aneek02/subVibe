@@ -4,7 +4,7 @@ const subscriptionSchema = new mongoose.Schema({
     name:{
         type:String,
         required:[true,'Subscription Name is required'],//It's required, and gives a custom error message
-        trim:true,
+        trim:true,//This removes any leading or trailing whitespace from the string.
         minLength:2,
         maxLength:100,
     },
@@ -49,7 +49,7 @@ const subscriptionSchema = new mongoose.Schema({
     renewalDate:{
         type:Date,
         validate:{//this is a custom validator function that checks if the renewal date is greater than or equal to the start date.
-            validator:function(value){
+            validator:function(value){//using this keyword as it refers to the current document being validated.
                 return value>this.startDate;//This validator is used to check if the renewal date is greater than or equal to the current date.
             },
             message:'Renewal date must be greater than or equal to current date',
@@ -80,14 +80,14 @@ subscriptionSchema.pre('save',function(next){
             monthly: 30,
             yearly: 365
         };
-        this.renewalDate=new Date(this.startDate);
+        this.renewalDate=new Date(this.startDate);//Set the renewal date to the start date
         this.renewalDate.setDate(this.renewalDate.getDate() + renewalPeriods[this.frequency]);
     }
     //Auto-update the status of the subscription if renewal date has passed
     if(this. renewalDate < new Date()){
         this.status='expired';
     }
-    next();
+    next();//Call the next middleware function in the stack.
 });
 
 const Subscription = mongoose.model('Subscription', subscriptionSchema);//Create a model called Subscription based on the subscriptionSchema.

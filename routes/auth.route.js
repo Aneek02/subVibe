@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { signUp, signIn, signOut } from "../controllers/auth.controller.js";
 
-const authRouter = Router();
+const authRouter = Router();//Creating a new router instance
 
 //Path: /api/v1/auth/sign-up ,Route:(POST)
 authRouter.post("/sign-up", signUp);

@@ -8,7 +8,8 @@ const authorize=async (req,res,next)=>{
     try{
         let token;
 
-        if(req.headers.authorization && req.headers.authorization.startsWith('Bearer')){
+        if(req.headers.authorization && req.headers.authorization.startsWith('Bearer')){//if token is present in the header and starts with Bearer,extract it
+            //Bearer token
             token=req.headers.authorization.split(' ')[1];//Extract token from header
         }
         if(!token)return res.status(401).json({message:'Unauthorized'});//if token is not present
